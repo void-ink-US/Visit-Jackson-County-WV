@@ -12,7 +12,7 @@ export const slug = name => decode(name).toLowerCase()
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // URLs that are ours, third-party infrastructure, or dynamic. Never link-checked.
-const SKIP_LINK = /^(https?:\/\/)?(www\.)?(google\.com\/(search|maps)|schema\.org|www\.w3\.org|fonts\.g|unpkg\.com|.*cartocdn\.com|www\.googletagmanager\.com|visitjacksoncountywv\.com|buy\.stripe\.com)/;
+const SKIP_LINK = /^(https?:\/\/)?(www\.)?(google\.com\/(search|maps)|schema\.org|www\.w3\.org|fonts\.g|unpkg\.com|.*cartocdn\.com|www\.googletagmanager\.com|visitjacksoncountywv\.com)/;
 
 export function parseSite(path = P.index) {
   const html = readFileSync(path, 'utf8');

@@ -20,6 +20,7 @@ uncertain. Ten minutes of your time, not an afternoon.
 | Check | Source | Catches |
 |---|---|---|
 | Outbound links | HTTP | Dead sites, expired domains, parked pages, silent domain moves |
+| Map tiles | HTTP | A basemap that stopped serving, or started stamping "API key required" |
 | Event sources | HTTP | Official event pages that have been abandoned or repurposed |
 | Registry drift | Local | The registry and the page disagreeing after an edit |
 | Human queue | Local | Anything not personally confirmed in 12 months |
@@ -28,10 +29,10 @@ uncertain. Ten minutes of your time, not an afternoon.
 
 | Path | Role |
 |---|---|
-| `data/registry.json` | Mirror of every business on the page, plus the fields you maintain |
-| `tools/lib/parse-site.mjs` | Reads `index.html` into structured entities |
-| `tools/sync-registry.mjs` | Rebuilds the registry after you add or remove a business |
-| `tools/check.mjs` | Runs the checks, writes `data/last-check.md` |
+| `.github/verify/registry.json` | Mirror of every business on the page, plus the fields you maintain |
+| `.github/verify/lib/parse-site.mjs` | Reads `index.html` into structured entities |
+| `.github/verify/sync-registry.mjs` | Rebuilds the registry after you add or remove a business |
+| `.github/verify/check.mjs` | Runs the checks, writes `.github/verify/last-check.md` |
 | `.github/workflows/verify.yml` | Runs quarterly, opens a GitHub issue with the report |
 
 `index.html` remains the source of truth. The registry is a mirror, and the drift check
@@ -42,19 +43,19 @@ tells you when the two have gone out of step.
 Check everything, including the network:
 
 ```bash
-node tools/check.mjs
+node .github/verify/check.mjs
 ```
 
 Skip the network and just look at drift and the human queue:
 
 ```bash
-node tools/check.mjs --quick
+node .github/verify/check.mjs --quick
 ```
 
 After adding or removing a business on the page:
 
 ```bash
-node tools/sync-registry.mjs --write
+node .github/verify/sync-registry.mjs --write
 ```
 
 ## Fields you maintain in the registry
@@ -98,4 +99,4 @@ comes back clean.
 Google Places `businessStatus` is the strongest free-tier signal for whether a small
 business is still trading, and roughly 240 calls a year sits well inside the free
 allowance. It needs a Google Cloud project with billing enabled. The checker is written
-so it would drop in as one more module in `tools/check.mjs`.
+so it would drop in as one more module in `.github/verify/check.mjs`.

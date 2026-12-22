@@ -1,9 +1,8 @@
 {
   "note": "Mirror of index.html for verification. The page is the source of truth. Regenerate with: node .github/verify/sync-registry.mjs --write",
-  "generated": "2026-08-31",
+  "generated": "2026-12-22",
   "seeded": "2026-06-15",
   "link_exceptions": {
-    "https://booking.stay22.com/voidinkus/OItdEOKq_u": "booking.com",
     "https://www.appalachian-moonshine.com": "myshopify.com"
   },
   "event_sources": [
@@ -24,12 +23,12 @@
     },
     {
       "event": "Ohio River Festival",
-      "url": "https://www.cityofravenswood.com/ohio-river-festival",
+      "url": "https://www.cityofravenswood.com/1298/Ohio-River-Festival",
       "keyword": "festival"
     },
     {
-      "event": "Harvest & Wood Festival",
-      "url": "https://www.cityofravenswood.com/harvest-wood",
+      "event": "Harvest in the Wood",
+      "url": "https://www.cityofravenswood.com/1291/Harvest-in-the-Wood",
       "keyword": "harvest"
     },
     {
@@ -44,7 +43,7 @@
     "pois": 39,
     "catref": 26,
     "directory": 31,
-    "links": 21
+    "links": 19
   },
   "entities": [
     {
@@ -224,11 +223,11 @@
         "directory"
       ],
       "website": null,
-      "facebook": null,
-      "phone": null,
+      "facebook": "https://www.facebook.com/p/Fat-Alberts-Pizza-100063558314109/",
+      "phone": "304-372-4343",
       "status": "active",
-      "last_verified": "2026-06-15",
-      "notes": ""
+      "last_verified": "2026-12-22",
+      "notes": "New management. Open at 123 N Court St per Facebook posts in November and December 2026, despite a June 2026 closure article."
     },
     {
       "slug": "great-bend-campground-and-marina",

@@ -1,7 +1,7 @@
 // Verification pass for visitjacksoncountywv.com. Free sources only, no API keys.
 // Reports. Never edits index.html.
-//   node tools/check.mjs            run everything, write data/last-check.md
-//   node tools/check.mjs --quick    skip the network checks (lint and queue only)
+//   node .github/verify/check.mjs            run everything, write last-check.md
+//   node .github/verify/check.mjs --quick    skip the network checks (lint and queue only)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseSite, allEntities } from './lib/parse-site.mjs';
 import { P } from './lib/paths.mjs';
@@ -62,6 +62,37 @@ async function checkLinks() {
     }
     if (/domain (is )?(for sale|parking)|buy this domain|parkingcrew|sedoparking/i.test(r.body)) {
       findings.links.push({ url, verdict: 'parked', detail: 'page looks like a domain parking placeholder' });
+    }
+  }
+}
+
+// ---------- 1b. Map tiles ----------
+// CARTO answers HTTP 200 with a watermarked tile when the key is missing or bad, so
+// a status check is not enough. A working key must return different bytes from no key.
+async function checkTiles() {
+  const html = readFileSync(P.index, 'utf8');
+  const pick = name => html.match(new RegExp('var ' + name + "='([^']*)'"))?.[1];
+  const key = pick('CARTO_KEY');
+  const tpl = pick(key ? 'CARTO_TILES' : 'USGS_TILES');
+  if (!tpl) {
+    findings.links.push({ url: 'https://visitjacksoncountywv.com/#map', verdict: 'broken', detail: 'could not find the map tile URL in index.html' });
+    return;
+  }
+  const url = tpl.replace('{s}', 'a').replace('{z}', '10').replace('{x}', '279').replace('{y}', '392').replace('{r}', '');
+  const tile = async u => {
+    try {
+      const res = await fetch(u, { headers: { 'User-Agent': UA, Referer: 'https://visitjacksoncountywv.com/' }, signal: AbortSignal.timeout(20000) });
+      if (!res.ok || !res.headers.get('content-type')?.startsWith('image/')) return { error: 'HTTP ' + res.status };
+      return { bytes: Buffer.from(await res.arrayBuffer()) };
+    } catch (err) { return { error: String(err.message || err) }; }
+  };
+  const got = await tile(key ? url + '?key=' + encodeURIComponent(key) : url);
+  if (got.error) {
+    findings.links.push({ url, verdict: 'broken', detail: 'map tiles are not loading: ' + got.error });
+  } else if (key) {
+    const bare = await tile(url);
+    if (bare.bytes && bare.bytes.equals(got.bytes)) {
+      findings.links.push({ url, verdict: 'broken', detail: 'the CARTO key is not being accepted, so the map shows the "API key required" watermark' });
     }
   }
 }
@@ -178,7 +209,7 @@ function report() {
   return L.join('\n');
 }
 
-if (!QUICK) { await checkLinks(); await checkEvents(); }
+if (!QUICK) { await Promise.all([checkLinks(), checkTiles(), checkEvents()]); }
 lint(); queue();
 const md = report();
 writeFileSync(P.reportMd, md + '\n');
