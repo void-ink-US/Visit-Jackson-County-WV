@@ -40,10 +40,10 @@
   ],
   "counts": {
     "entities": 40,
-    "pois": 39,
+    "pois": 38,
     "catref": 26,
     "directory": 31,
-    "links": 19
+    "links": 20
   },
   "entities": [
     {
@@ -244,10 +244,10 @@
       ],
       "website": "https://greatbendcampground.com",
       "facebook": null,
-      "phone": null,
+      "phone": "304-273-2621",
       "status": "active",
-      "last_verified": "2026-06-15",
-      "notes": ""
+      "last_verified": "2026-12-22",
+      "notes": "RV $40/night, slips $10/night, confirmed on greatbendcampground.com and letscamp.ca."
     },
     {
       "slug": "great-bend-museum",
@@ -639,23 +639,22 @@
     {
       "slug": "santee-sweets",
       "name": "Santee Sweets",
-      "category": "dining",
-      "type": "Bakery",
+      "category": null,
+      "type": "Home Bakery",
       "town": "Ravenswood",
-      "address": "138 Washington St, Ravenswood, WV 26164",
-      "lat": 38.94796,
-      "lng": -81.76122,
+      "address": null,
+      "lat": null,
+      "lng": null,
       "appears_in": [
-        "map",
         "dining-list",
         "directory"
       ],
       "website": null,
-      "facebook": null,
-      "phone": null,
+      "facebook": "https://www.facebook.com/people/Santee-Sweets/61561474259758/",
+      "phone": "304-273-2777",
       "status": "active",
-      "last_verified": "2026-06-15",
-      "notes": ""
+      "last_verified": "2026-12-22",
+      "notes": "Home-based bakery, takeout and delivery. No public street address, so no map pin. Last Facebook post seen October 13, 2026."
     },
     {
       "slug": "staats-mill-covered-bridge",
